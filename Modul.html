@@ -1,0 +1,359 @@
+<script>
+/* Konten modul belajar. Edit bebas: tambah modul baru cukup dengan menambah objek di array ini.
+   Struktur: { id, icon, title, level, minutes, desc, lessons:[{t, h}], quiz:[{q, o:[...], a:indexJawaban, e:penjelasan}] } */
+const MODULES = [
+{
+  id:'cv', icon:'file', title:'CV & surat lamaran yang lolos saring', level:'Dasar', minutes:25,
+  desc:'Susun CV satu halaman, sesuaikan dengan kata kunci lowongan, dan tulis email lamaran yang singkat.',
+  lessons:[
+    {t:'Kerangka CV satu halaman', h:`
+      <h3>Kerangka CV satu halaman</h3>
+      <p>Untuk fresh graduate atau pengalaman di bawah tiga tahun, satu halaman sudah cukup. Rekruter sering hanya punya hitungan detik untuk tiap berkas.</p>
+      <ol>
+        <li><strong>Kontak:</strong> nama, kota, nomor HP, email yang profesional, tautan LinkedIn.</li>
+        <li><strong>Ringkasan:</strong> 2–3 kalimat tentang bidangmu dan nilai yang kamu bawa.</li>
+        <li><strong>Pendidikan:</strong> kampus, jurusan, tahun, IPK bila baik.</li>
+        <li><strong>Pengalaman, magang, organisasi:</strong> urut dari yang terbaru.</li>
+        <li><strong>Keterampilan & sertifikat:</strong> Excel, aplikasi akuntansi, brevet pajak, bahasa.</li>
+      </ol>
+      <p>Tulis tiap poin pengalaman dengan pola <em>kata kerja + apa yang dikerjakan + hasil yang bisa diukur</em>.</p>
+      <div class="tip">Contoh: "Merekap data faktur bulanan dengan Excel dan mengurangi selisih input." Lebih kuat daripada "Bertanggung jawab atas administrasi".</div>
+      <p>Simpan sebagai PDF dengan nama file yang rapi, misalnya <code>Nama_Posisi.pdf</code>.</p>`},
+    {t:'Kata kunci & ATS', h:`
+      <h3>Kata kunci & ATS</h3>
+      <p>ATS (<em>Applicant Tracking System</em>) adalah perangkat lunak yang dipakai perusahaan untuk menampung dan menyaring lamaran. Sistem ini membaca teks CV-mu, jadi format yang berantakan bisa membuat informasi terbaca salah.</p>
+      <ul>
+        <li>Pakai istilah yang sama dengan iklan lowongan, misalnya "SPT Masa", "rekonsiliasi", "e-Faktur" bila memang kamu menguasainya.</li>
+        <li>Gunakan judul bagian yang standar: Pendidikan, Pengalaman, Keterampilan.</li>
+        <li>Hindari tabel rumit, kolom ganda, dan teks di dalam gambar.</li>
+        <li>Pakai font umum dan ukuran 10–12 pt.</li>
+      </ul>
+      <p>Buat 2–3 versi dasar (misalnya Pajak/Akuntansi, Administrasi, Perbankan), lalu sesuaikan 10–15 menit untuk tiap lamaran. Catat versi yang kamu kirim di kolom <strong>Notes</strong> agar nanti bisa dianalisis mana yang lebih sering dibalas.</p>`},
+    {t:'Email & surat lamaran', h:`
+      <h3>Email & surat lamaran</h3>
+      <p>Email lamaran yang baik pendek: empat paragraf cukup.</p>
+      <ol>
+        <li>Pembuka: posisi yang dilamar dan dari mana kamu tahu lowongannya.</li>
+        <li>Dua hal yang membuatmu relevan, dengan bukti singkat.</li>
+        <li>Sebutkan lampiran (CV, transkrip, sertifikat).</li>
+        <li>Penutup sopan dan kesediaan mengikuti proses seleksi.</li>
+      </ol>
+      <p><strong>Subjek:</strong> <code>Lamaran Tax Staff – Nama Lengkap</code>. Pastikan nama perusahaan dan nama posisi dieja benar. Jaga total lampiran di bawah 2 MB.</p>
+      <div class="tip">Salah ketik nama perusahaan adalah kesalahan yang paling mudah dihindari dan paling mudah dinilai sebagai kurang teliti.</div>`}
+  ],
+  quiz:[
+    {q:'Berapa panjang CV yang umumnya ideal untuk fresh graduate?', o:['Satu halaman','Tiga halaman','Lima halaman','Tidak ada batasan'], a:0, e:'Fresh graduate biasanya belum punya pengalaman panjang, jadi satu halaman yang padat lebih mudah dibaca.'},
+    {q:'Apa fungsi utama ATS?', o:['Mendesain CV otomatis','Menampung dan menyaring lamaran masuk','Mengirim lamaran ke banyak perusahaan','Menghitung gaji'], a:1, e:'ATS adalah sistem yang dipakai perusahaan untuk mengelola dan menyaring lamaran.'},
+    {q:'Poin pengalaman mana yang paling kuat?', o:['Rajin dan teliti','Membantu tim','Merekap 80 dokumen per minggu dan menurunkan kesalahan input','Bertanggung jawab atas administrasi'], a:2, e:'Poin yang kuat memuat tindakan dan hasil yang terukur.'},
+    {q:'Format subjek email lamaran yang paling tepat adalah…', o:['Halo','Lamaran kerja','Lamaran Tax Staff – Nama Lengkap','Mohon dibantu'], a:2, e:'Subjek harus langsung memuat posisi dan namamu agar mudah dicari rekruter.'}
+  ]
+},
+{
+  id:'interview', icon:'mic', title:'Wawancara kerja', level:'Dasar', minutes:30,
+  desc:'Riset perusahaan, jawab dengan metode STAR, dan siapkan pertanyaan balik.',
+  lessons:[
+    {t:'Riset 30 menit sebelum wawancara', h:`
+      <h3>Riset 30 menit sebelum wawancara</h3>
+      <ul>
+        <li>Bisnis inti, unit usaha, dan produk atau layanan perusahaan.</li>
+        <li>Berita terbaru: ekspansi, laporan tahunan, perubahan kepemimpinan.</li>
+        <li>Uraian tugas posisi yang kamu lamar, dicocokkan dengan pengalamanmu.</li>
+        <li>Nilai perusahaan. Untuk BUMN, pelajari tata nilai AKHLAK: Amanah, Kompeten, Harmonis, Loyal, Adaptif, Kolaboratif.</li>
+      </ul>
+      <div class="tip">Catat tiga hal hasil risetmu di kolom Notes. Hal ini juga membantu saat menulis email terima kasih.</div>`},
+    {t:'Metode STAR', h:`
+      <h3>Metode STAR</h3>
+      <p>Untuk pertanyaan perilaku seperti "ceritakan pengalaman menghadapi tenggat ketat", gunakan STAR:</p>
+      <ul>
+        <li><strong>Situation:</strong> konteks singkat.</li>
+        <li><strong>Task:</strong> tanggung jawabmu.</li>
+        <li><strong>Action:</strong> yang kamu lakukan sendiri (pakai "saya", bukan "kami").</li>
+        <li><strong>Result:</strong> hasil, sebaiknya terukur, dan pelajaran yang diambil.</li>
+      </ul>
+      <p>Siapkan lima cerita: kerja sama tim, menyelesaikan masalah, bekerja di bawah tekanan, kesalahan yang kamu perbaiki, dan inisiatif. Satu cerita bisa menjawab banyak pertanyaan. Targetkan 1–2 menit per jawaban.</p>`},
+    {t:'Pertanyaan yang hampir selalu muncul', h:`
+      <h3>Pertanyaan yang hampir selalu muncul</h3>
+      <ul>
+        <li><strong>Ceritakan tentang dirimu.</strong> Pola Sekarang–Dulu–Nanti dalam 60–90 detik: kamu siapa dan fokus apa, pengalaman yang relevan, lalu alasan tertarik pada posisi ini.</li>
+        <li><strong>Mengapa perusahaan kami?</strong> Hubungkan hasil risetmu dengan tujuanmu.</li>
+        <li><strong>Kelemahan?</strong> Pilih kelemahan nyata yang tidak fatal untuk posisi itu, lalu ceritakan langkah perbaikannya.</li>
+        <li><strong>Ekspektasi gaji?</strong> Sebut rentang berdasarkan riset, bukan satu angka kaku.</li>
+        <li><strong>Siap ditempatkan di mana saja?</strong> Jawab jujur sesuai kesanggupanmu.</li>
+      </ul>`},
+    {t:'Pertanyaan balik & penutup', h:`
+      <h3>Pertanyaan balik & penutup</h3>
+      <p>Hampir selalu ada kesempatan bertanya. Contoh pertanyaan yang menunjukkan keseriusan:</p>
+      <ul>
+        <li>Seperti apa 90 hari pertama untuk posisi ini?</li>
+        <li>Apa tolok ukur keberhasilan di posisi ini?</li>
+        <li>Bagaimana struktur tim yang akan saya masuki?</li>
+        <li>Apa tahapan seleksi berikutnya dan perkiraan waktunya?</li>
+      </ul>
+      <p>Kirim email terima kasih maksimal 24 jam setelah wawancara. Template-nya ada di menu <strong>Tindak lanjut</strong>.</p>`}
+  ],
+  quiz:[
+    {q:'STAR adalah singkatan dari…', o:['Situation, Task, Action, Result','Skill, Target, Attitude, Result','Story, Talent, Action, Reward','Situation, Time, Answer, Review'], a:0, e:'STAR: Situation, Task, Action, Result.'},
+    {q:'Pola yang baik untuk menjawab "ceritakan tentang dirimu" adalah…', o:['Membacakan seluruh CV','Sekarang–Dulu–Nanti dalam 60–90 detik','Menceritakan masa kecil','Menjawab "saya pekerja keras"'], a:1, e:'Ringkas dan terarah ke posisi yang dilamar.'},
+    {q:'Pertanyaan balik yang paling baik adalah…', o:['Kapan saya bisa cuti?','Berapa gaji tertinggi di sini?','Apa tolok ukur keberhasilan di posisi ini?','Apakah boleh pulang cepat?'], a:2, e:'Pertanyaan tentang ekspektasi kerja menunjukkan keseriusan.'},
+    {q:'Tata nilai BUMN yang disingkat AKHLAK mencakup…', o:['Amanah, Kompeten, Harmonis, Loyal, Adaptif, Kolaboratif','Aktif, Kreatif, Hebat, Loyal, Ambisius, Kuat','Adil, Kuat, Halus, Lugas, Aman, Kerja','Amanah, Kerja keras, Hemat, Loyal, Aman, Kreatif'], a:0, e:'Itu enam nilai utama BUMN.'}
+  ]
+},
+{
+  id:'psikotes', icon:'brain', title:'Psikotes & asesmen online', level:'Menengah', minutes:30,
+  desc:'Kenali jenis tes, atur waktu, dan kuasai pola soal numerik dan logika.',
+  lessons:[
+    {t:'Peta jenis tes', h:`
+      <h3>Peta jenis tes</h3>
+      <ul>
+        <li><strong>Kemampuan:</strong> verbal (sinonim, antonim, analogi), numerik (deret, hitungan, persentase), logika atau penalaran, dan figural atau spasial.</li>
+        <li><strong>Kepribadian:</strong> misalnya Papi Kostick, DISC, dan inventori lain. Tidak ada jawaban "benar", yang dinilai adalah kecocokan dan konsistensi.</li>
+        <li><strong>Ketahanan dan ketelitian:</strong> Kraepelin atau Pauli, yaitu menjumlahkan deretan angka dalam waktu tertentu.</li>
+        <li><strong>Proyektif:</strong> tes gambar seperti pohon, orang, atau rumah.</li>
+      </ul>
+      <div class="tip">Untuk tes kepribadian, jawablah sesuai dirimu. Jawaban yang dibuat-buat sering terdeteksi dari ketidakkonsistenan.</div>`},
+    {t:'Strategi waktu & akurasi', h:`
+      <h3>Strategi waktu & akurasi</h3>
+      <ul>
+        <li>Baca instruksi, termasuk apakah ada penalti untuk jawaban salah.</li>
+        <li>Jangan terpaku pada satu soal. Tandai, lanjut, lalu kembali bila waktu tersisa.</li>
+        <li>Untuk tes online: koneksi stabil, baterai penuh, tutup aplikasi lain, siapkan kertas coretan.</li>
+        <li>Latih 15–20 menit per hari dengan <strong>Latihan hitung cepat</strong> di tab Alat bantu.</li>
+        <li>Tidur cukup malam sebelumnya. Konsentrasi berpengaruh besar pada tes bertempo.</li>
+      </ul>`},
+    {t:'Teknik soal numerik & logika', h:`
+      <h3>Teknik soal numerik & logika</h3>
+      <p><strong>Deret angka.</strong> Cek berurutan: selisih, rasio, selisih dari selisih, pola selang-seling, lalu pola Fibonacci. Contoh <code>3, 6, 11, 18, ?</code>: selisihnya +3, +5, +7, jadi berikutnya +9 menghasilkan 27.</p>
+      <p><strong>Persentase.</strong> Ubah ke desimal. Diskon bertingkat tidak dijumlahkan: diskon 20% lalu 10% bukan 30%, tetapi 0,8 × 0,9 = 0,72 dari harga awal.</p>
+      <p><strong>Silogisme.</strong> "Semua A adalah B. X adalah A." Maka X adalah B. Tetapi "Semua A adalah B" tidak berarti "Semua B adalah A".</p>`}
+  ],
+  quiz:[
+    {q:'Lanjutkan deret: 2, 6, 12, 20, 30, …', o:['40','42','44','36'], a:1, e:'Selisihnya 4, 6, 8, 10, lalu 12. Jadi 30 + 12 = 42.'},
+    {q:'Harga Rp200.000 didiskon 20% lalu 10%. Harga akhir?', o:['Rp140.000','Rp144.000','Rp150.000','Rp160.000'], a:1, e:'200.000 × 0,8 × 0,9 = 144.000.'},
+    {q:'Semua staf pajak memahami PPN. Rina adalah staf pajak. Kesimpulan yang pasti benar:', o:['Rina memahami PPN','Semua yang memahami PPN adalah staf pajak','Rina bukan staf akuntansi','Rina ahli PPh'], a:0, e:'Rina anggota kelompok "staf pajak", sehingga sifat kelompok itu berlaku padanya.'},
+    {q:'Tes Kraepelin atau Pauli terutama mengukur…', o:['Minat jurusan','Ketahanan kerja, kecepatan, dan ketelitian','Kemampuan menggambar','Pengetahuan akuntansi'], a:1, e:'Tes ini menilai kerja konsisten di bawah tempo.'},
+    {q:'Lanjutkan deret: 1, 1, 2, 3, 5, 8, …', o:['11','12','13','15'], a:2, e:'Fibonacci: tiap angka adalah jumlah dua angka sebelumnya (5 + 8 = 13).'}
+  ]
+},
+{
+  id:'pajak', icon:'scale', title:'Dasar perpajakan untuk calon tax staff', level:'Menengah', minutes:40,
+  desc:'PPh 21/23, PPN, kalender kepatuhan, Coretax, dan rekonsiliasi fiskal. Dilengkapi kalkulator di tab Alat bantu.',
+  lessons:[
+    {t:'Peta pajak yang sering muncul', h:`
+      <h3>Peta pajak yang sering muncul di lowongan</h3>
+      <ul>
+        <li><strong>PPh Pasal 21:</strong> pajak atas penghasilan pegawai, dipotong oleh pemberi kerja.</li>
+        <li><strong>PPh Pasal 22:</strong> pemungutan atas impor dan transaksi tertentu.</li>
+        <li><strong>PPh Pasal 23:</strong> dipotong atas dividen, bunga, royalti, hadiah, sewa selain tanah dan bangunan, serta jasa tertentu. Umumnya 2% untuk jasa dan sewa, 15% untuk dividen, bunga, royalti, hadiah.</li>
+        <li><strong>PPh Pasal 4 ayat 2:</strong> pajak final, misalnya atas sewa tanah dan bangunan atau jasa konstruksi.</li>
+        <li><strong>PPh Pasal 25 dan 29:</strong> angsuran bulanan dan kekurangan bayar tahunan.</li>
+        <li><strong>PPN:</strong> pajak atas konsumsi barang dan jasa kena pajak.</li>
+      </ul>
+      <p>Tarif PPh badan umum adalah 22%. Usaha tertentu bisa memakai PPh final 0,5% dari omzet bruto sesuai syarat PP 55/2022.</p>
+      <div class="tip">Untuk perusahaan perkebunan seperti PTPN atau grup sawit, pelajari juga PBB sektor perkebunan dan perlakuan pajak atas penjualan TBS dan CPO.</div>`},
+    {t:'PPN: tarif 12% tetapi efektif 11%', h:`
+      <h3>PPN: tarif 12% tetapi efektif 11%</h3>
+      <p>Sejak 1 Januari 2025, tarif PPN menurut undang-undang adalah 12%. Untuk barang dan jasa non-mewah, pemerintah memakai <strong>DPP nilai lain</strong> sebesar 11/12 dari harga jual atau nilai impor (PMK 131/2024, kemudian diatur dalam PMK 11/2025). Hasilnya beban PPN efektif tetap 11% bagi konsumen.</p>
+      <p>Contoh harga Rp1.000.000: DPP = 11/12 × 1.000.000, lalu PPN = 12% × DPP = <strong>Rp110.000</strong>. Untuk barang mewah, PPN 12% dikenakan atas DPP penuh.</p>
+      <div class="tip">Cobalah hitung sendiri di tab <strong>Alat bantu</strong>. Aturan bisa berubah, jadi sebelum dipakai untuk pekerjaan nyata, cek ketentuan terbaru di pajak.go.id.</div>`},
+    {t:'Kalender kepatuhan', h:`
+      <h3>Kalender kepatuhan</h3>
+      <ul>
+        <li><strong>Setor PPh masa:</strong> paling lambat tanggal 10 bulan berikutnya.</li>
+        <li><strong>Lapor SPT Masa PPh:</strong> paling lambat tanggal 20 bulan berikutnya.</li>
+        <li><strong>PPN:</strong> penyetoran dan pelaporan paling lambat akhir bulan berikutnya.</li>
+        <li><strong>SPT Tahunan orang pribadi:</strong> 31 Maret. <strong>Badan:</strong> 30 April.</li>
+      </ul>
+      <p>Tanggal jatuh tempo dapat bergeser bila jatuh pada hari libur, dan pemerintah kadang memberi kelonggaran. Biasakan memeriksa pengumuman resmi DJP tiap periode.</p>`},
+    {t:'Coretax, bukti potong & faktur', h:`
+      <h3>Coretax, bukti potong & faktur</h3>
+      <p>Coretax adalah sistem inti administrasi perpajakan DJP yang mulai diterapkan pada awal 2025. Faktur pajak, bukti potong, SPT, dan pembayaran dikelola dalam satu sistem.</p>
+      <ul>
+        <li>Faktur dengan DPP nilai lain memakai kode transaksi 04. Perhitungan 11/12 dilakukan di luar sistem lalu dimasukkan ke Coretax.</li>
+        <li>Tugas harian yang sering diminta: rekonsiliasi faktur pajak masukan dan keluaran, mencocokkan bukti potong dengan pencatatan, dan mengarsipkan dokumen pendukung.</li>
+        <li>Selalu cocokkan angka SPT dengan buku besar. Selisih kecil pun harus bisa dijelaskan.</li>
+      </ul>`},
+    {t:'Rekonsiliasi fiskal', h:`
+      <h3>Rekonsiliasi fiskal</h3>
+      <p>Laporan keuangan disusun berdasarkan standar akuntansi, sedangkan perhitungan pajak mengikuti undang-undang perpajakan. Rekonsiliasi fiskal menjembatani keduanya:</p>
+      <p><strong>Laba komersial ± koreksi fiskal = penghasilan kena pajak.</strong></p>
+      <ul>
+        <li><strong>Koreksi positif:</strong> biaya yang tidak boleh dikurangkan secara fiskal, misalnya biaya yang bersifat pribadi atau sanksi pajak. Menambah laba fiskal.</li>
+        <li><strong>Koreksi negatif:</strong> penghasilan yang sudah dikenai pajak final atau bukan objek pajak. Mengurangi laba fiskal.</li>
+      </ul>
+      <p>Penghasilan kena pajak dikalikan tarif PPh badan, lalu dikurangi kredit pajak (PPh 22, 23, 25) untuk mendapat PPh 29 atau lebih bayar.</p>`}
+  ],
+  quiz:[
+    {q:'Tarif PPN efektif untuk barang non-mewah setelah 2025 adalah…', o:['10%','11%','12% atas harga penuh','15%'], a:1, e:'Tarif UU 12% dikalikan DPP nilai lain 11/12 sehingga efektif 11%.'},
+    {q:'Batas lapor SPT Tahunan PPh badan adalah…', o:['31 Maret','30 April','31 Mei','30 Juni'], a:1, e:'Orang pribadi 31 Maret, badan 30 April.'},
+    {q:'Tarif PPh Pasal 23 yang umum untuk jasa adalah…', o:['0,5%','2%','10%','22%'], a:1, e:'Jasa tertentu dan sewa umumnya 2%, sedangkan dividen, bunga, royalti, hadiah 15%.'},
+    {q:'PPh Pasal 21 dipotong oleh…', o:['Pemberi kerja','Pegawai sendiri','Bank','Notaris'], a:0, e:'Pemberi kerja memotong PPh 21 atas penghasilan pegawainya.'},
+    {q:'Rekonsiliasi fiskal bertujuan…', o:['Menghitung gaji','Menyesuaikan laba komersial menjadi penghasilan kena pajak','Mengganti pembukuan','Mengurus izin usaha'], a:1, e:'Koreksi fiskal menjembatani standar akuntansi dan aturan pajak.'}
+  ]
+},
+{
+  id:'akuntansi', icon:'calc', title:'Dasar akuntansi & laporan keuangan', level:'Dasar', minutes:30,
+  desc:'Persamaan akuntansi, jurnal, siklus pencatatan, penyusutan, dan rekonsiliasi bank.',
+  lessons:[
+    {t:'Persamaan akuntansi & jurnal', h:`
+      <h3>Persamaan akuntansi & jurnal</h3>
+      <p><strong>Aset = Liabilitas + Ekuitas.</strong> Setiap transaksi mengubah minimal dua akun, dan jumlah debit selalu sama dengan jumlah kredit.</p>
+      <ul>
+        <li>Aset dan beban bertambah di <strong>debit</strong>.</li>
+        <li>Liabilitas, ekuitas, dan pendapatan bertambah di <strong>kredit</strong>.</li>
+      </ul>
+      <div class="tip">Contoh: membayar listrik tunai Rp1.500.000. Debit Beban Listrik 1.500.000, kredit Kas 1.500.000.</div>`},
+    {t:'Siklus & laporan keuangan', h:`
+      <h3>Siklus & laporan keuangan</h3>
+      <p>Bukti transaksi → jurnal → buku besar → neraca saldo → jurnal penyesuaian → laporan keuangan → jurnal penutup.</p>
+      <ul>
+        <li><strong>Laporan posisi keuangan (neraca):</strong> aset, liabilitas, ekuitas pada satu tanggal.</li>
+        <li><strong>Laporan laba rugi:</strong> kinerja dalam satu periode.</li>
+        <li><strong>Laporan perubahan ekuitas</strong> dan <strong>laporan arus kas.</strong></li>
+        <li><strong>Catatan atas laporan keuangan:</strong> penjelasan kebijakan dan rincian angka.</li>
+      </ul>`},
+    {t:'Akrual, penyusutan, rekonsiliasi bank', h:`
+      <h3>Akrual, penyusutan, rekonsiliasi bank</h3>
+      <p><strong>Basis akrual:</strong> pendapatan dan beban diakui saat terjadi, bukan saat kas bergerak.</p>
+      <p><strong>Penyusutan garis lurus</strong> = (harga perolehan − nilai residu) ÷ umur manfaat.</p>
+      <p><strong>Rekonsiliasi bank</strong> mencocokkan saldo buku dengan rekening koran. Selisih biasanya berasal dari cek yang belum dicairkan, setoran dalam perjalanan, biaya administrasi bank, atau kesalahan pencatatan.</p>`}
+  ],
+  quiz:[
+    {q:'Akun yang saldo normalnya di sisi debit adalah…', o:['Utang usaha','Pendapatan','Kas','Modal'], a:2, e:'Aset seperti kas bertambah di debit.'},
+    {q:'Mesin Rp120 juta, nilai residu Rp20 juta, umur 5 tahun. Penyusutan garis lurus per tahun?', o:['Rp20 juta','Rp24 juta','Rp100 juta','Rp4 juta'], a:0, e:'(120 − 20) ÷ 5 = 20 juta per tahun.'},
+    {q:'Pelanggan membayar faktur bulan lalu secara tunai. Jurnalnya…', o:['Debit Kas, kredit Piutang','Debit Piutang, kredit Kas','Debit Pendapatan, kredit Kas','Debit Kas, kredit Pendapatan'], a:0, e:'Pendapatan sudah diakui bulan lalu. Sekarang piutang berubah menjadi kas.'},
+    {q:'Laporan yang menunjukkan kinerja selama satu periode adalah…', o:['Neraca','Laporan laba rugi','Neraca saldo','Buku besar'], a:1, e:'Laba rugi memuat pendapatan dan beban selama periode.'}
+  ]
+},
+{
+  id:'excel', icon:'grid', title:'Excel untuk admin & finance', level:'Dasar', minutes:30,
+  desc:'Rumus yang paling sering diminta, pivot table, pembersihan data, dan pintasan keyboard.',
+  lessons:[
+    {t:'Rumus yang paling sering diminta', h:`
+      <h3>Rumus yang paling sering diminta</h3>
+      <ul>
+        <li><code>SUMIFS</code>, <code>COUNTIFS</code>, <code>AVERAGEIFS</code>: hitung dengan beberapa syarat.</li>
+        <li><code>IF</code>, <code>IFS</code>, <code>IFERROR</code>: logika dan penanganan galat.</li>
+        <li><code>VLOOKUP(nilai; tabel; no_kolom; FALSE)</code> dan yang lebih fleksibel <code>XLOOKUP(nilai; kolom_cari; kolom_hasil; "tidak ada")</code>.</li>
+      </ul>
+      <div class="tip">Excel dengan pengaturan wilayah Indonesia memakai titik koma (;) sebagai pemisah argumen, bukan koma. Contoh: <code>=SUMIFS(D:D;B:B;"Pajak")</code>.</div>`},
+    {t:'Pivot table', h:`
+      <h3>Pivot table</h3>
+      <p>Pivot table meringkas ribuan baris dalam hitungan detik. Syarat data: satu baris judul, tanpa sel yang digabung, dan tanpa baris kosong.</p>
+      <ol>
+        <li>Pilih data, tekan <code>Ctrl+T</code> untuk menjadikannya tabel.</li>
+        <li>Insert → PivotTable.</li>
+        <li>Tarik kolom ke Rows, Columns, dan Values.</li>
+        <li>Kelompokkan tanggal per bulan, tambahkan Slicer untuk filter cepat.</li>
+      </ol>
+      <p>Setelah data sumber berubah, klik kanan lalu <em>Refresh</em>.</p>`},
+    {t:'Bersihkan data & pintasan', h:`
+      <h3>Bersihkan data & pintasan</h3>
+      <ul>
+        <li><code>TRIM</code> menghapus spasi berlebih, <code>CLEAN</code> menghapus karakter tak terlihat.</li>
+        <li>Text to Columns memisahkan isi satu kolom, Remove Duplicates menghapus data ganda.</li>
+        <li>Data Validation membatasi isian agar konsisten, misalnya daftar status.</li>
+      </ul>
+      <p>Pintasan: <code>Ctrl+T</code> jadikan tabel, <code>Ctrl+Shift+L</code> filter, <code>F4</code> kunci referensi sel, <code>Ctrl+;</code> tanggal hari ini, <code>Alt+=</code> jumlah otomatis.</p>`}
+  ],
+  quiz:[
+    {q:'Argumen terakhir VLOOKUP untuk pencarian persis adalah…', o:['TRUE','FALSE','1','Kosong'], a:1, e:'FALSE atau 0 meminta kecocokan persis.'},
+    {q:'Pintasan untuk mengubah rentang data menjadi tabel adalah…', o:['Ctrl+T','Ctrl+B','Ctrl+K','Ctrl+H'], a:0, e:'Ctrl+T membuat tabel Excel.'},
+    {q:'Tombol untuk mengunci referensi sel (menjadi $A$1) adalah…', o:['F2','F4','F5','F9'], a:1, e:'F4 berganti antara bentuk relatif dan absolut.'},
+    {q:'Keunggulan XLOOKUP dibanding VLOOKUP adalah…', o:['Bisa mencari ke kolom sebelah kiri','Hanya bekerja di Google Sheets','Tidak butuh data','Lebih lambat'], a:0, e:'XLOOKUP tidak terikat urutan kolom sehingga bisa mencari ke kiri.'}
+  ]
+},
+{
+  id:'profesional', icon:'shield', title:'LinkedIn, etika & waspada lowongan palsu', level:'Dasar', minutes:20,
+  desc:'Profil yang menarik rekruter, ciri lowongan penipuan, dan menjaga ritme saat banyak penolakan.',
+  lessons:[
+    {t:'Profil LinkedIn', h:`
+      <h3>Profil LinkedIn</h3>
+      <ul>
+        <li><strong>Headline</strong> bukan sekadar "Mahasiswa". Contoh: "Lulusan Akuntansi | Perpajakan & Administrasi | Excel".</li>
+        <li><strong>About:</strong> tiga paragraf pendek tentang bidang, keahlian, dan tujuanmu.</li>
+        <li>Isi pengalaman, magang, organisasi, dan keterampilan dengan kata kunci yang sama seperti di CV.</li>
+        <li>Aktifkan "Open to work" bila perlu, dan pertimbangkan opsi yang hanya terlihat oleh perekrut.</li>
+      </ul>
+      <p>Saat memakai Easy Apply, tambahkan pesan singkat ke rekruter bila tersedia.</p>`},
+    {t:'Waspada lowongan palsu', h:`
+      <h3>Waspada lowongan palsu</h3>
+      <p>Proses perekrutan yang sah tidak memungut biaya dari pelamar. Waspadai:</p>
+      <ul>
+        <li>Diminta membayar biaya pelatihan, seragam, administrasi, atau "jaminan".</li>
+        <li>Wawancara hanya lewat WhatsApp atau Telegram, atau pewawancara tidak mau identitasnya diverifikasi.</li>
+        <li>Email memakai domain gratis padahal mengaku perusahaan besar.</li>
+        <li>Gaji tidak masuk akal untuk posisinya.</li>
+        <li>Meminta foto KTP, kode OTP, atau data rekening sejak awal.</li>
+      </ul>
+      <div class="tip">Cek lowongan lewat situs karier atau akun resmi perusahaan, lalu cocokkan domain email pengirim.</div>`},
+    {t:'Menjaga ritme saat banyak penolakan', h:`
+      <h3>Menjaga ritme saat banyak penolakan</h3>
+      <p>Pencarian kerja adalah proses statistik sekaligus melelahkan. Tidak ada angka respons yang "normal" untuk semua orang. Yang bisa kamu kendalikan adalah kualitas berkas, kecocokan lowongan, dan kecepatan tindak lanjut.</p>
+      <ul>
+        <li>Pakai blok waktu harian untuk melamar dan satu sesi mingguan untuk meninjau data.</li>
+        <li>Tulis satu pelajaran dari tiap penolakan di kolom Notes.</li>
+        <li>Rayakan kemajuan proses, misalnya lolos ke tahap tes, bukan hanya hasil akhir.</li>
+        <li>Istirahat itu bagian dari strategi, bukan kemalasan.</li>
+      </ul>`}
+  ],
+  quiz:[
+    {q:'Mana yang termasuk tanda lowongan palsu?', o:['Wawancara lewat Google Meet','Diminta transfer biaya administrasi','Ada uraian tugas jelas','Email dari domain perusahaan'], a:1, e:'Perekrutan yang sah tidak memungut biaya dari pelamar.'},
+    {q:'Headline LinkedIn yang lebih efektif adalah…', o:['Mahasiswa','Lulusan Akuntansi | Perpajakan & Administrasi | Excel','Mencari kerja','Halo semua'], a:1, e:'Memuat bidang dan keahlian, jadi mudah ditemukan lewat pencarian.'},
+    {q:'Apa yang paling bisa kamu kendalikan dalam pencarian kerja?', o:['Keputusan perekrut','Jumlah pelamar lain','Kualitas berkas, kecocokan lowongan, dan tindak lanjut','Waktu perusahaan membuka lowongan'], a:2, e:'Fokus pada hal yang bisa kamu pengaruhi.'},
+    {q:'Manfaat mencatat pelajaran dari tiap penolakan?', o:['Tidak ada','Mengidentifikasi pola yang bisa diperbaiki','Menyalahkan diri sendiri','Menambah jumlah lamaran otomatis'], a:1, e:'Catatan membantu menemukan pola di CV, jenis posisi, atau cara melamar.'}
+  ]
+},
+{
+  id:'offering', icon:'handshake', title:'Offering letter, kontrak & negosiasi', level:'Menengah', minutes:25,
+  desc:'Membaca tawaran kerja, memahami PKWT/PKWTT/magang, dan menegosiasikan gaji dengan sopan.',
+  lessons:[
+    {t:'Membaca offering letter', h:`
+      <h3>Membaca offering letter</h3>
+      <p>Periksa komponen berikut dan tanyakan secara tertulis bila ada yang tidak jelas:</p>
+      <ul>
+        <li>Posisi, atasan langsung, lokasi, dan tanggal mulai.</li>
+        <li>Status hubungan kerja: PKWT, PKWTT, atau magang.</li>
+        <li>Gaji pokok, tunjangan tetap, dan tunjangan tidak tetap.</li>
+        <li>Masa percobaan, jam kerja, lembur, cuti, dan BPJS.</li>
+        <li>Klausul khusus: ikatan dinas, kerahasiaan, larangan bekerja di pesaing.</li>
+      </ul>`},
+    {t:'PKWT, PKWTT, dan magang', h:`
+      <h3>PKWT, PKWTT, dan magang</h3>
+      <ul>
+        <li><strong>PKWT</strong> (perjanjian kerja waktu tertentu) adalah kontrak berbatas waktu atau untuk pekerjaan tertentu.</li>
+        <li><strong>PKWTT</strong> adalah karyawan tetap. Masa percobaan umumnya maksimal tiga bulan dan hanya untuk PKWTT.</li>
+        <li><strong>Magang</strong> mengikuti perjanjian magang dan bukan hubungan kerja biasa, sehingga hak dan kewajibannya berbeda.</li>
+      </ul>
+      <p>Pekerja pada umumnya berhak didaftarkan pada BPJS Kesehatan dan BPJS Ketenagakerjaan. Aturan ketenagakerjaan bisa berubah, jadi bila ada keraguan, konsultasikan ke dinas ketenagakerjaan atau sumber resmi.</p>`},
+    {t:'Negosiasi gaji dengan sopan', h:`
+      <h3>Negosiasi gaji dengan sopan</h3>
+      <ol>
+        <li><strong>Riset rentang</strong> dari posisi serupa, teman seprofesi, dan data pasar.</li>
+        <li><strong>Tentukan batas bawahmu</strong> sebelum percakapan dimulai.</li>
+        <li><strong>Sebut rentang</strong> dan alasannya (nilai yang kamu bawa), bukan kebutuhan pribadi.</li>
+        <li><strong>Nilai total paket:</strong> tunjangan, BPJS, transport, jenjang karier, dan peluang belajar.</li>
+        <li><strong>Minta waktu</strong> 24–48 jam untuk menjawab, dan balas secara tertulis.</li>
+      </ol>
+      <p>Bila memutuskan menolak, sampaikan secepatnya dan sopan. Template ada di menu <strong>Tindak lanjut</strong>.</p>`}
+  ],
+  quiz:[
+    {q:'Masa percobaan umumnya berlaku untuk status…', o:['PKWT','PKWTT','Magang','Semua sama'], a:1, e:'Masa percobaan (maksimal tiga bulan) umumnya hanya untuk karyawan tetap (PKWTT).'},
+    {q:'Cara terbaik menyampaikan ekspektasi gaji adalah…', o:['Menyebut satu angka kaku','Menyebut rentang berdasarkan riset dan nilai yang dibawa','Menolak menjawab','Menyebut kebutuhan cicilan'], a:1, e:'Rentang berbasis riset menunjukkan profesionalisme.'},
+    {q:'Bila ada klausul yang tidak jelas di offering letter, sebaiknya…', o:['Abaikan','Tanyakan secara tertulis sebelum menandatangani','Tanda tangan dulu','Tanya teman'], a:1, e:'Konfirmasi tertulis melindungi kedua pihak.'},
+    {q:'Mana yang sebaiknya dilakukan sebelum menerima tawaran?', o:['Menilai total paket, bukan gaji pokok saja','Langsung menjawab dalam semenit','Mengabaikan BPJS','Menolak negosiasi'], a:0, e:'Total paket mencakup tunjangan, BPJS, dan jenjang karier.'}
+  ]
+}
+];
+
+/* Ikon yang dipakai modul (path SVG gaya garis) */
+const MOD_ICONS = {
+  file:'<path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5M9 13h6M9 17h6"/>',
+  mic:'<rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/>',
+  brain:'<path d="M9 4a3 3 0 0 0-3 3 3 3 0 0 0-2 5 3 3 0 0 0 2 5 3 3 0 0 0 6 1V5a2 2 0 0 0-3-1zM15 4a3 3 0 0 1 3 3 3 3 0 0 1 2 5 3 3 0 0 1-2 5 3 3 0 0 1-6 1"/>',
+  scale:'<path d="M12 3v18M5 7h14M5 7l-3 7a3 3 0 0 0 6 0zM19 7l-3 7a3 3 0 0 0 6 0zM8 21h8"/>',
+  calc:'<rect x="5" y="3" width="14" height="18" rx="2"/><path d="M8 7h8M8 12h.01M12 12h.01M16 12h.01M8 16h.01M12 16h.01M16 16h.01"/>',
+  grid:'<rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 10h18M9 4v16M15 4v16"/>',
+  shield:'<path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z"/><path d="M9 12l2 2 4-4"/>',
+  handshake:'<path d="M3 11l4-4 4 2 3-2 4 3 3-1M3 11l5 6a2 2 0 0 0 3 0l1-1 1 1a2 2 0 0 0 3 0l5-6M21 10v6"/>'
+};
+</script>
